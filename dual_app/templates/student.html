@@ -1,0 +1,42 @@
+{% extends "master/base.html" %}
+{% block content %}
+
+<h1>Student Details</h1>
+
+<a href="{% url 'addstudent' %}" class="btn btn-primary">Add Student</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>SL</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Admission DAte</th>
+            <th>Action</th>
+        </th>
+    </thead>
+    <tbody>
+        
+        {% for student in student_data %}
+
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{student.name}}</td>
+            <td>{{student.email}}</td>
+            <td>{{student.address}}</td>
+            <td>{{student.admission_date}}</td>
+            <td>
+                <a href="{% url 'student_detail' student.id %}" class="badge text-bg-info">view</a>
+                <a href="{% url 'student_edit' student.id %}" class="badge text-bg-primary">Edit</a>
+                <a href="{% url 'student_delete' student.id %}" class="badge text-bg-danger">Delete</a>
+            </td>
+        </tr>
+            
+        {% endfor %}
+            
+    </tbody>
+
+</table>
+
+{% endblock content %}

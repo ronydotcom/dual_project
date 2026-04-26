@@ -1,0 +1,17 @@
+{% extends "master/base.html" %}
+
+{% block content %}
+
+<h1>Student data </h1>
+
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">{{student_data.name}}</h5>
+    <p class="card-text">Address : {{student_data.address}}</p>
+    <p class="card-text">Email : {{student_data.email}}</p>
+  </div>
+</div>
+{% endblock content %}
+
+
+

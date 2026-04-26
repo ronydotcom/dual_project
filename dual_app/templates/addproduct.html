@@ -1,0 +1,13 @@
+
+{% extends "master/base.html" %}
+
+{% block content %}
+
+<h1>Add product info</h1>
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{form_data.as_p}}
+  <button type="submit" class="btn btn-primary">Add product</button>
+</form>
+{% endblock content %}

@@ -1,0 +1,28 @@
+{% extends "master/base.html" %}
+
+{% block content %}
+
+<h1>Edit student info</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Name</label>
+    <input type="text" class="form-control" name="name" value="{{student_data.name}}">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Email</label>
+    <input type="email" class="form-control" name="email" value="{{student_data.email}}">
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Address</label>
+    <textarea name="address" class="form-control"value="{{student_data.address}}" ></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Admission Date</label>
+    <input type="date" class="form-control" name="admission_date" value="{{student_data.admission_date}}">
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+{% endblock content %}
